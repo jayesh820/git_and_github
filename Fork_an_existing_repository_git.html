@@ -1,330 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contribute: Fork, Clone, Change & Pull Request — Advanced Guide</title>
-  <meta name="description" content="Step-by-step guide for contributing to open-source: fork a repo, clone locally, make changes, and open a pull request." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg1: #ff9a9e; --bg2:#fad0c4; --card:#0b1220; --text:#e6eef6; --muted:#9aa4b2;
-      --accent1: #7c3aed; --accent2:#6ee7b7; --glass: rgba(255,255,255,.04); --radius:12px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text)}
-    a{color:var(--accent2)}
-    .wrap{max-width:1100px;margin:36px auto;padding:20px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute to Open-Source Projects</title>
+    <style>
+        /* Global Styling */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #f0f0f0;
+        }
 
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border-radius:14px;background:linear-gradient(90deg,#7f7fd5,#86a8e7,#91eae4);box-shadow:0 10px 40px rgba(0,0,0,.12)}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;font-weight:800;color:#021;}
-    h1{margin:0;font-size:1.3rem;color:#021}
-    .subtitle{color:#052;opacity:.85}
+        header {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 3px solid #00d4ff;
+        }
 
-    .layout{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
-    @media(max-width:980px){.layout{grid-template-columns:1fr}}
+        header h1 {
+            font-size: 2.5rem;
+            color: #00d4ff;
+        }
 
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);border:1px solid var(--glass)}
-    .hero h2{margin:0;color:#021}
-    .meta{color:#033;opacity:.8}
+        header p {
+            font-size: 1.2rem;
+            color: #a9d8ff;
+        }
 
-    .toc{display:grid;gap:8px;margin-top:12px}
-    .toc a{display:block;padding:8px;border-radius:10px;background:rgba(255,255,255,.03);color:#023;text-decoration:none}
-    .toc a:hover{background:rgba(255,255,255,.06)}
+        main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
 
-    h3{margin-top:12px;color:#021}
-    p{color:#042;line-height:1.6}
-    ul{color:#042}
+        section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
 
-    pre{background:#021226;padding:12px;border-radius:10px;color:#dff6ef;overflow:auto;border:1px solid rgba(255,255,255,.03)}
-    code{font-family:monospace;background:rgba(0,0,0,0.15);padding:2px 6px;border-radius:6px}
-    .copy{float:right;background:transparent;border:none;color:var(--accent1);cursor:pointer;font-weight:700}
+        section h2 {
+            color: #00ffd5;
+        }
 
-    aside{position:sticky;top:28px}
-    .chip{display:inline-block;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.03);color:#042;margin:6px 6px 0 0;font-weight:700}
+        code {
+            background: rgba(0,0,0,0.5);
+            padding: 4px 6px;
+            border-radius: 6px;
+            color: #ffeb3b;
+            font-family: monospace;
+        }
 
-    .note{background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(110,231,183,0.04));padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.02);color:#042}
+        pre {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #e6fffa;
+        }
 
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),#34d399);color:#021;border:none;font-weight:800;cursor:pointer}
-    .secondary{background:transparent;border:1px solid rgba(0,0,0,.06);color:#021}
-
-    footer{margin-top:20px;text-align:center;color:#042}
-    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.06);color:#042}
-  </style>
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-top: 3px solid #00d4ff;
+            color: #bbb;
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap">
     <header>
-      <div class="brand">
-        <div class="logo">GH</div>
-        <div>
-          <h1>Contribute: Fork → Clone → PR</h1>
-          <div class="subtitle">A practical, detailed guide to contributing to open-source projects on GitHub</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn" onclick="downloadAll()">Download Assets</button>
-        <a class="btn secondary" href="#pr-template">PR Template</a>
-      </div>
+        <h1>Contribute to Open-Source Projects</h1>
+        <p>Fork → Clone → Modify → Pull Request</p>
     </header>
 
-    <div class="layout">
-      <main>
-        <div class="card hero">
-          <div class="meta">Contributor workflow • In-depth</div>
-          <h2>How to fork an existing repository, clone it locally, make changes, and open a pull request</h2>
-          <p>This guide covers: forking, cloning, branching, feature development, keeping your fork in sync, creating pull requests, responding to reviews, and contributor best practices. Each step includes exact commands you can copy and run.</p>
-          <div class="toc card">
-            <strong>Contents</strong>
-            <div style="margin-top:8px">
-              <a href="#why">Why fork?</a>
-              <a href="#fork">Step 1 — Fork on GitHub</a>
-              <a href="#clone">Step 2 — Clone locally</a>
-              <a href="#branch">Step 3 — Branch & work</a>
-              <a href="#push">Step 4 — Push & open PR</a>
-              <a href="#sync">Step 5 — Keep fork in sync</a>
-              <a href="#reviews">Step 6 — Handle reviews</a>
-              <a href="#pr-template">PR Template & CONTRIBUTING</a>
-              <a href="#best">Best practices</a>
-            </div>
-          </div>
-        </div>
-
-        <section id="why" class="card">
-          <h3>Why fork instead of branching upstream?</h3>
-          <p>When you don't have write access to an upstream repository, forking creates an independent copy under your GitHub account. You can push branches to your fork and propose changes via pull requests to the upstream repository. This is the standard open-source contribution workflow.</p>
-          <div class="note">Tip: If you do have write access, you can create a branch directly on the upstream repo instead of forking.</div>
+    <main>
+        <section>
+            <h2>1️⃣ Fork the Repository</h2>
+            <p>Navigate to the repository you want to contribute to on <strong>GitHub</strong> and click the <code>Fork</code> button at the top-right. This creates your own copy of the project under your GitHub account.</p>
         </section>
 
-        <section id="fork" class="card">
-          <h3>Step 1 — Fork the repository on GitHub</h3>
-          <p>1. Open the upstream repository on GitHub (e.g., <code>https://github.com/organization/repo</code>).</p>
-          <p>2. Click the <strong>Fork</strong> button (top-right). This creates <code>https://github.com/your-username/repo</code>.</p>
-          <p>3. Optionally clone the forked repo immediately using the green <strong>Code</strong> button to copy HTTPS/SSH URL.</p>
+        <section>
+            <h2>2️⃣ Clone Your Fork</h2>
+            <p>Copy the forked repository's URL from GitHub and run:</p>
+            <pre>git clone https://github.com/your-username/repository-name.git</pre>
+            <p>This downloads the repository to your local machine.</p>
         </section>
 
-        <section id="clone" class="card">
-          <h3>Step 2 — Clone your fork locally</h3>
-          <p>Clone the fork to your machine. Use SSH if you have keys set up (recommended), otherwise use HTTPS.</p>
-          <div class="code-title"><div class="small muted">Clone via SSH</div><button class="copy" data-copy="git clone git@github.com:your-username/repo.git">Copy</button></div>
-          <pre><code>git clone git@github.com:your-username/repo.git
-cd repo</code></pre>
-          <p>Set the upstream remote to keep track of the original repository:</p>
-          <div class="code-title"><div class="small muted">Add upstream</div><button class="copy" data-copy="git remote add upstream https://github.com/organization/repo.git">Copy</button></div>
-          <pre><code>git remote add upstream https://github.com/organization/repo.git
-
-# verify remotes
-git remote -v</code></pre>
+        <section>
+            <h2>3️⃣ Create a New Branch</h2>
+            <p>Before making changes, create a dedicated branch:</p>
+            <pre>git checkout -b feature-your-feature-name</pre>
         </section>
 
-        <section id="branch" class="card">
-          <h3>Step 3 — Create a branch and make changes</h3>
-          <p>Always create a focused branch per change. Good branch names: <code>fix/login-bug</code>, <code>feat/add-dark-mode</code>.</p>
-          <pre><code># update local main
-git checkout main
-git fetch upstream
-git merge upstream/main
-
-# create feature branch
-git checkout -b feat/add-contribution-guide</code></pre>
-          <p>Make your edits (code, docs, tests). Stage and commit with a clear message:</p>
-          <pre><code>git add path/to/file
-git commit -m "docs: add contributing section and PR template"</code></pre>
+        <section>
+            <h2>4️⃣ Make Changes Locally</h2>
+            <p>Edit the code or documentation using your favorite editor. Keep changes focused and meaningful.</p>
         </section>
 
-        <section id="push" class="card">
-          <h3>Step 4 — Push branch to your fork and open a Pull Request</h3>
-          <p>Push your branch to your fork:</p>
-          <div class="code-title"><div class="small muted">Push</div><button class="copy" data-copy="git push origin feat/add-contribution-guide">Copy</button></div>
-          <pre><code>git push origin feat/add-contribution-guide</code></pre>
-          <p>On GitHub, go to your fork. GitHub will surface a "Compare & pull request" button — click it. Or go to the upstream repo and click "New pull request" then choose your fork/branch as the head.</p>
-          <p>Fill the PR with:</p>
-          <ul>
-            <li>Clear title (use conventional prefix like <code>fix:</code> or <code>feat:</code>)</li>
-            <li>Describe the problem, what you changed, and why</li>
-            <li>Include relevant screenshots, test steps, and links to issues</li>
-          </ul>
+        <section>
+            <h2>5️⃣ Commit Your Changes</h2>
+            <p>Stage and commit your updates:</p>
+            <pre>
+git add .
+git commit -m "Added a new feature or fixed a bug"
+            </pre>
         </section>
 
-        <section id="sync" class="card">
-          <h3>Step 5 — Keep your fork up-to-date</h3>
-          <p>If upstream changes while you work, keep your fork and branch in sync:</p>
-          <pre><code># fetch upstream
-git fetch upstream
-
-# update local main
-git checkout main
-git merge upstream/main
-
-# rebase your feature branch (optional but clean)
-git checkout feat/add-contribution-guide
-git rebase main
-
-# resolve conflicts if any, then push
-git push --force-with-lease origin feat/add-contribution-guide</code></pre>
-          <p><strong>Note:</strong> Use <code>--force-with-lease</code> instead of <code>--force</code> to avoid overwriting others' work.</p>
+        <section>
+            <h2>6️⃣ Push to GitHub</h2>
+            <p>Push the branch to your fork:</p>
+            <pre>git push origin feature-your-feature-name</pre>
         </section>
 
-        <section id="reviews" class="card">
-          <h3>Step 6 — Respond to review feedback</h3>
-          <p>Common review steps:</p>
-          <ol>
-            <li>Address reviewer comments with commits on the same branch.</li>
-            <li>Push more commits — the PR updates automatically.</li>
-            <li>If major restructure is required, discuss and iterate via comments.</li>
-            <li>When approved, the maintainer will merge your PR (or ask you to squash commits).</li>
-          </ol>
-          <p>If requested to squash: you can locally squash using an interactive rebase and force-push:</p>
-          <pre><code>git rebase -i main  # squash commits interactively
-# then
-git push --force-with-lease</code></pre>
+        <section>
+            <h2>7️⃣ Create a Pull Request</h2>
+            <p>Go to the original repository on GitHub, click <code>Compare & Pull Request</code>, and submit your PR for review.</p>
         </section>
 
-        <section id="pr-template" class="card">
-          <h3>PR Template & CONTRIBUTING.md</h3>
-          <p>Include a PR template in <code>.github/PULL_REQUEST_TEMPLATE.md</code> and a <code>CONTRIBUTING.md</code> to lower friction for contributors. Example templates are below — copy into your repo.</p>
-          <div class="code-title"><div class="small muted">PULL_REQUEST_TEMPLATE.md</div><button class="copy" data-copy="# PR Title
-
-## Description
-Describe the change and why it is needed.
-
-## Related Issue
-Link to any related issue.
-
-## How to test
-Steps to reproduce or test the change.
-
-## Screenshots
-(Optional) Include screenshots if useful.">Copy</button></div>
-          <pre><code># PR Title
-
-## Description
-Describe the change and why it is needed.
-
-## Related Issue
-Link to any related issue.
-
-## How to test
-Steps to reproduce or test the change.
-
-## Screenshots
-(Optional) Include screenshots if useful.</code></pre>
-          <div class="code-title"><div class="small muted">CONTRIBUTING.md</div><button class="copy" data-copy="Thank you for contributing!
-
-1. Fork the repo
-2. Clone your fork
-3. Create a branch
-4. Make changes & commit
-5. Push & open a PR
-">Copy</button></div>
-          <pre><code>Thank you for contributing!
-
-1. Fork the repo
-2. Clone your fork
-3. Create a branch
-4. Make changes & commit
-5. Push & open a PR
-
-Please follow the code style and add tests where applicable.</code></pre>
-        </section>
-
-        <section id="best" class="card">
-          <h3>Best practices & etiquette</h3>
-          <ul>
-            <li>Read the project's README and CONTRIBUTING before starting.</li>
-            <li>Open an issue or comment before big changes — maintainers appreciate a heads-up.</li>
-            <li>Keep PRs small and focused.</li>
-            <li>Write tests for bug fixes and new features.</li>
-            <li>Be responsive to review comments and polite in discussions.</li>
-          </ul>
-          <div class="note">Pro tip: Include a short checklist in your PR description: what you changed, how you tested, and what reviewers should focus on.</div>
-        </section>
-
-        <footer class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-          <div>
-            <strong>Ready to contribute?</strong>
-            <p class="meta">Use the copy buttons next to commands to quickly paste them into your terminal. Happy open-source contributing!</p>
-          </div>
-          <div style="text-align:right">
-            <button class="btn" onclick="downloadReadme()">Download README</button>
-            <div style="margin-top:6px" class="badge">Version 1.0</div>
-          </div>
-        </footer>
-
-      </main>
-
-      <aside>
-        <div class="card">
-          <div class="meta">Quick snapshot</div>
-          <pre style="margin-top:8px;background:transparent;border:none;color:#042"><code># Fork -> Clone -> Branch -> PR
-git clone <fork-url>
-cd repo
-git remote add upstream <upstream-url>
-# create branch
-git checkout -b feat/xyz
-git push origin feat/xyz
-</code></pre>
-
-          <div style="margin-top:12px">
-            <div class="meta">Resources</div>
+        <section>
+            <h2>🔹 Pro Tips for Successful Contributions</h2>
             <ul>
-              <li><a href="https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/" target="_blank">GitHub PR docs</a></li>
-              <li><a href="https://opensource.guide/how-to-contribute/" target="_blank">How to contribute to open source</a></li>
+                <li>Keep your fork updated with the original repo using <code>git pull upstream main</code>.</li>
+                <li>Write clear commit messages that explain the "why" and "what" of changes.</li>
+                <li>Be respectful in discussions and code reviews.</li>
             </ul>
-          </div>
-
-          <div style="margin-top:12px">
-            <div class="meta">Author</div>
-            <div style="margin-top:6px">Jayesh Saini • <a href="https://github.com/jayesh820" target="_blank">GitHub</a></div>
-          </div>
-        </div>
-      </aside>
-
-    </div>
+        </section>
+    </main>
 
     <footer>
-      <div class="meta">© 2025 Jayesh — Open Source Contribution Guide • Gradient Theme</div>
+        <p>💻 Crafted with ❤️ for aspiring open-source contributors</p>
     </footer>
-  </div>
-
-  <script>
-    // Copy buttons
-    document.querySelectorAll('.copy').forEach(btn=>{
-      btn.addEventListener('click', async ()=>{
-        const txt = btn.getAttribute('data-copy');
-        try{ await navigator.clipboard.writeText(txt); btn.textContent='Copied'; setTimeout(()=>btn.textContent='Copy',1200);}catch(e){btn.textContent='Fail'; setTimeout(()=>btn.textContent='Copy',1200);}
-      });
-    });
-
-    function downloadReadme(){
-      const readme = `# Contribute
-
-Fork, clone, create a branch, make changes, and open a pull request.
-
-See PULL_REQUEST_TEMPLATE.md and CONTRIBUTING.md for examples.`;
-      const blob = new Blob([readme],{type:'text/plain'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='README.md'; a.click(); URL.revokeObjectURL(url);
-    }
-
-    function downloadAll(){
-      // generate simple zip of README and templates (browser-only approach not creating real zip). We'll download separate files.
-      downloadReadme();
-      const pr = `# PR Title
-
-## Description
-Describe the change and why it is needed.`;
-      const blob2 = new Blob([pr],{type:'text/plain'}); const url2 = URL.createObjectURL(blob2); const a2 = document.createElement('a'); a2.href=url2; a2.download='PULL_REQUEST_TEMPLATE.md'; a2.click(); URL.revokeObjectURL(url2);
-      const contrib = `# Contributing
-
-Thank you for your interest!
-
-1. Fork
-2. Clone
-3. Branch
-4. Make changes
-5. Open PR`;
-      const blob3 = new Blob([contrib],{type:'text/plain'}); const url3 = URL.createObjectURL(blob3); const a3 = document.createElement('a'); a3.href=url3; a3.download='CONTRIBUTING.md'; a3.click(); URL.revokeObjectURL(url3);
-    }
-  </script>
 </body>
 </html>
