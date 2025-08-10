@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Learn how to work with Git branches, merge changes, and resolve conflicts with this step-by-step guide."/>
+  <title>Git Branching & Merging Guide</title>
+  <style>
+    /* Global styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      padding: 1rem 2rem;
+      text-align: center;
+      color: #222;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #222;
+      border-bottom: 3px solid #84fab0;
+      padding-bottom: 0.3rem;
+    }
+
+    code {
+      background: #f4f4f4;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      color: #d63384;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      color: #222;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .step {
+      background: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border-left: 6px solid #8fd3f4;
+      border-radius: 8px;
+    }
+
+    .highlight {
+      background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Git Branching & Merging – Step-by-Step Guide</h1>
+    <p>Master creating branches, merging, and handling conflicts in Git</p>
+  </header>
+
+  <main>
+    <h2>1. Create a New Branch</h2>
+    <div class="step">
+      <p>To create a new branch called <span class="highlight">feature1</span>:</p>
+      <pre><code>git branch feature1</code></pre>
+      <p>Switch to the new branch:</p>
+      <pre><code>git checkout feature1</code></pre>
+      <p>Or in one command:</p>
+      <pre><code>git checkout -b feature1</code></pre>
+    </div>
+
+    <h2>2. Make Changes in the New Branch</h2>
+    <div class="step">
+      <p>Edit or add files. For example:</p>
+      <pre><code>echo "&lt;h1&gt;New Feature&lt;/h1&gt;" &gt; feature.html</code></pre>
+      <p>Stage and commit your changes:</p>
+      <pre><code>git add feature.html
+git commit -m "Add new feature page"</code></pre>
+    </div>
+
+    <h2>3. Merge Branch Back into Main</h2>
+    <div class="step">
+      <p>Switch back to the main branch:</p>
+      <pre><code>git checkout main</code></pre>
+      <p>Merge <span class="highlight">feature1</span> into <span class="highlight">main</span>:</p>
+      <pre><code>git merge feature1</code></pre>
+      <p>If there are no conflicts, the merge will complete successfully.</p>
+    </div>
+
+    <h2>4. Push Changes to GitHub</h2>
+    <div class="step">
+      <pre><code>git push origin main</code></pre>
+    </div>
+
+    <h2>5. Handling Merge Conflicts</h2>
+    <div class="step">
+      <p>If you see a conflict, open the conflicting file. Git marks conflicts like this:</p>
+      <pre><code>&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Current branch content
+=======
+Incoming branch content
+&gt;&gt;&gt;&gt;&gt;&gt; feature1</code></pre>
+      <p>Decide which changes to keep (or merge both), then save the file:</p>
+      <pre><code>git add conflicted-file.html
+git commit -m "Resolve merge conflict"</code></pre>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Git Mastery Blog | Designed with ❤️ in Gradient Style
+  </footer>
+</body>
+</html>
