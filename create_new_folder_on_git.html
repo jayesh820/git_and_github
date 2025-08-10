@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced HTML Blog — Git & GitHub Integration</title>
+  <meta name="description" content="An advanced single-file HTML blog template that includes an in-depth Git & GitHub guide. Responsive, accessible and ready for deployment." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1220;--card:#071226;--muted:#9aa4b2;--accent:#6ee7b7;--accent2:#7c3aed;--glass:rgba(255,255,255,.03);--radius:14px}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071226 0%,#071a2a 60%);color:#e6eef6}
+    a{color:var(--accent)}
+    .wrap{max-width:1100px;margin:36px auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;background:linear-gradient(90deg,#061223, #0b1a2b);border-radius:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;font-weight:800;color:#03201a}
+    h1{margin:0;font-size:1.2rem}
+    .subtitle{color:var(--muted);font-size:.9rem}
+    nav{display:flex;gap:8px}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,.02);padding:8px 12px;border-radius:10px;color:inherit;cursor:pointer}
+
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:20px}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;border:1px solid var(--glass)}
+    .hero{display:flex;flex-direction:column;gap:10px}
+    .hero h2{margin:0;font-size:1.4rem}
+    .meta{color:var(--muted);font-size:.9rem}
+
+    .toc{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .toc a{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,.02);color:var(--muted);text-decoration:none}
+    .toc a:hover{background:rgba(255,255,255,.02);color:var(--accent)}
+
+    section.article{margin-top:18px}
+    h3{margin-top:14px}
+    p{color:#cfe6e9;line-height:1.6}
+
+    pre{background:#04121a;padding:12px;border-radius:10px;overflow:auto;border:1px solid rgba(255,255,255,.02);color:#d7f7ee}
+    code{font-family:monospace;font-size:.93rem}
+    .copy{float:right;background:transparent;border:none;color:var(--accent);cursor:pointer;font-weight:700}
+
+    aside{position:sticky;top:24px}
+    .sidebar .card{padding:12px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02);color:var(--muted);margin:6px 6px 0 0;font-weight:700}
+
+    footer{margin-top:22px;color:var(--muted);text-align:center}
+    .cta{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#34d399);color:#03201a;font-weight:800;border:none;cursor:pointer}
+
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.25);color:var(--muted);font-weight:700}
+
+    .note{background:linear-gradient(90deg,rgba(110,231,183,0.06),rgba(124,58,237,0.03));padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.02);color:var(--muted)}
+
+    .code-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ST</div>
+        <div>
+          <h1>Advanced HTML Blog</h1>
+          <div class="subtitle">Complete guide + production-ready template (single-file)</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" onclick="scrollToId('guide')">Guide</button>
+        <button class="btn" onclick="scrollToId('git')">Git</button>
+        <button class="btn" onclick="scrollToId('github')">GitHub</button>
+        <a class="btn" href="https://github.com/jayesh820/smart-task-hub/blob/main/video.html" target="_blank">Demo Code</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <main>
+        <div class="card hero">
+          <div class="meta">Article • Comprehensive Guide</div>
+          <h2>How to build an advanced HTML blog and manage it with Git & GitHub</h2>
+          <p>This single-file template contains a full explanation: design choices, accessibility tips, and a step-by-step Git & GitHub workflow with copyable commands that you can run right now.</p>
+          <div class="toc card" style="margin-top:12px">
+            <strong style="color:var(--muted)">Table of contents</strong>
+            <a href="#design">1. Designing the Blog</a>
+            <a href="#init">2. Initializing Git Locally</a>
+            <a href="#add">3. Adding Files to Git</a>
+            <a href="#commit">4. Committing with a Meaningful Message</a>
+            <a href="#repo">5. Creating a New GitHub Repository</a>
+            <a href="#link">6. Linking Local Repo to GitHub</a>
+            <a href="#push">7. Pushing Changes to GitHub</a>
+            <a href="#manage">8. Managing the Repository</a>
+            <a href="#best">9. Best Practices</a>
+          </div>
+        </div>
+
+        <section id="design" class="card article">
+          <h3>1. Designing the Blog</h3>
+          <p>Start with a clean project structure. This template is single-file for demo purposes, but for real projects split CSS/JS into separate files and use a build tool.</p>
+          <ul>
+            <li><strong>Folder:</strong> <code>advanced-html-blog/</code></li>
+            <li><strong>Files:</strong> <code>index.html</code>, <code>style.css</code> (optional), <code>README.md</code>, <code>.gitignore</code></li>
+            <li><strong>Accessibility:</strong> semantic tags, ARIA where needed, keyboard focus states, color contrast.</li>
+            <li><strong>Responsive:</strong> grid or flex layouts with breakpoints for small screens.</li>
+          </ul>
+          <div class="note">Tip: Keep the HTML semantic and content-first — it improves SEO and makes styling predictable.</div>
+        </section>
+
+        <section id="init" class="card article">
+          <h3>2. Initializing Git Locally</h3>
+          <p>Open your terminal in the project folder and run:</p>
+          <div class="code-title"><div class="small muted">Terminal</div><button class="copy" data-copy="git init">Copy</button></div>
+          <pre><code>git init</code></pre>
+          <p>This creates a <code>.git</code> directory and starts tracking your project. You can verify with <code>git status</code>.</p>
+        </section>
+
+        <section id="add" class="card article">
+          <h3>3. Adding Files to Git</h3>
+          <p>Check the status and add files you want to track.</p>
+          <div class="code-title"><div class="small muted">Commands</div><button class="copy" data-copy="git status\ngit add index.html style.css">Copy</button></div>
+          <pre><code>git status
+
+# Stage files (example)
+git add index.html style.css
+
+# Or add everything:
+git add .</code></pre>
+          <p>Use <code>git add -p</code> for interactive staging if you want to craft commits carefully.</p>
+        </section>
+
+        <section id="commit" class="card article">
+          <h3>4. Committing with a Meaningful Message</h3>
+          <p>Good commits explain <em>what</em> changed and <em>why</em>. Use a conventional format like: <code>type(scope): subject</code>.</p>
+          <div class="code-title"><div class="small muted">Example</div><button class="copy" data-copy="git commit -m \"chore: add initial blog template (index.html)\"">Copy</button></div>
+          <pre><code>git commit -m "chore: add initial blog template (index.html)"
+
+# Or a more descriptive message:
+git commit -m "feat: add responsive layout, hero section, and accessible article structure"</code></pre>
+          <p>To edit longer messages: <code>git commit</code> (opens editor) or set <code>git config --global core.editor "code --wait"</code>.</p>
+        </section>
+
+        <section id="repo" class="card article">
+          <h3>5. Creating a New GitHub Repository</h3>
+          <p>Two methods: website and CLI.</p>
+          <h4>Via GitHub website</h4>
+          <ol>
+            <li>Visit <a href="https://github.com/new" target="_blank">github.com/new</a>.</li>
+            <li>Enter repo name, e.g., <code>advanced-html-blog</code>.</li>
+            <li>Choose visibility and leave "Initialize with README" unchecked if you have local files.</li>
+            <li>Create repository — GitHub will show commands to push an existing repository.</li>
+          </ol>
+          <h4>Via GitHub CLI (recommended for power users)</h4>
+          <div class="code-title"><div class="small muted">CLI</div><button class="copy" data-copy="gh repo create jayesh820/advanced-html-blog --public --source=. --remote=origin --push">Copy</button></div>
+          <pre><code>gh repo create your-username/advanced-html-blog --public --source=. --remote=origin --push</code></pre>
+        </section>
+
+        <section id="link" class="card article">
+          <h3>6. Linking Local Repo to GitHub</h3>
+          <p>If you created the repo on the website, copy the HTTPS URL and run:</p>
+          <div class="code-title"><div class="small muted">Commands</div><button class="copy" data-copy="git remote add origin https://github.com/username/advanced-html-blog.git">Copy</button></div>
+          <pre><code>git remote add origin https://github.com/username/advanced-html-blog.git
+
+git remote -v  # verify</code></pre>
+          <p>If you prefer SSH, use the SSH URL and ensure your SSH keys are configured (<code>ssh-keygen</code>, then add key to GitHub).</p>
+        </section>
+
+        <section id="push" class="card article">
+          <h3>7. Pushing Changes to GitHub</h3>
+          <p>Set the main branch and push:</p>
+          <div class="code-title"><div class="small muted">Commands</div><button class="copy" data-copy="git branch -M main\ngit push -u origin main">Copy</button></div>
+          <pre><code>git branch -M main
+
+# Push the current branch to origin and set upstream
+git push -u origin main</code></pre>
+
+          <p><strong>Handling remote conflicts:</strong> If remote contains files (README), pull first and merge:</p>
+          <pre><code>git pull origin main --allow-unrelated-histories
+# Resolve conflicts if any, then
+git add .
+git commit -m "chore: merge remote changes"
+git push</code></pre>
+        </section>
+
+        <section id="manage" class="card article">
+          <h3>8. Managing the Repository</h3>
+          <p>Everyday commands you'll use:</p>
+          <pre><code># Fetch & integrate remote updates
+git pull
+
+# Stage & commit local work
+git add .
+git commit -m "feat: update post styles"
+
+git push
+
+# Create and switch to a new branch
+git checkout -b feature/header-improvements
+
+# View commit history
+git log --oneline --graph --decorate</code></pre>
+
+          <p><strong>Collaboration:</strong> Fork -> branch -> PR workflow, use descriptive PR titles and link issues. Protect main branch with required reviews.</p>
+        </section>
+
+        <section id="best" class="card article">
+          <h3>9. Best Practices</h3>
+          <ul>
+            <li>Write atomic commits (small, focused).</li>
+            <li>Use a meaningful commit convention: <code>feat|fix|chore|docs|refactor</code>.</li>
+            <li>Keep <code>.gitignore</code> up to date (node_modules, build artifacts).</li>
+            <li>Use CI for linting and tests (GitHub Actions).</li>
+            <li>Document setup in <code>README.md</code> and include deploy instructions (GitHub Pages).</li>
+          </ul>
+          <div class="note">Pro tip: Add a <code>CONTRIBUTING.md</code> and template PR/Issue to streamline collaboration.</div>
+        </section>
+
+        <footer class="card" style="margin-top:18px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <strong>Ready to deploy?</strong>
+            <p class="meta" style="margin:6px 0 0">This static template can be hosted on GitHub Pages — set Source to <code>main</code> / root. For CI/CD, add a workflow that builds and deploys to Pages or Netlify.</p>
+          </div>
+          <div style="text-align:right">
+            <button class="cta" onclick="downloadReadme()">Download README</button>
+            <div style="margin-top:6px" class="badge">Version 1.0</div>
+          </div>
+        </footer>
+
+      </main>
+
+      <aside>
+        <div class="card sidebar">
+          <div class="small muted">Quick links</div>
+          <div style="margin-top:10px">
+            <a class="chip" href="#design">Design</a>
+            <a class="chip" href="#init">Git Init</a>
+            <a class="chip" href="#push">Push</a>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Commands snapshot</div>
+            <pre style="margin-top:8px;background:transparent;border:none;color:var(--muted)
+            "><code>git init
+git add .
+git commit -m "chore: initial"
+git remote add origin <URL>
+git push -u origin main</code></pre>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Tags</div>
+            <div style="margin-top:6px">
+              <span class="chip">#git</span>
+              <span class="chip">#github</span>
+              <span class="chip">#webdev</span>
+              <span class="chip">#deploy</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Author</div>
+            <div style="margin-top:8px">Jayesh Saini • <a href="https://github.com/jayesh820" target="_blank">GitHub</a></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="meta">© 2025 Jayesh — Advanced HTML Blog template • Single-file demo</div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+
+    // Copy-to-clipboard buttons
+    document.querySelectorAll('.copy').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const txt = btn.getAttribute('data-copy');
+        try{
+          await navigator.clipboard.writeText(txt);
+          btn.textContent = 'Copied';
+          setTimeout(()=> btn.textContent = 'Copy',1200);
+        }catch(e){
+          btn.textContent = 'Fail';
+          setTimeout(()=> btn.textContent = 'Copy',1200);
+        }
+      })
+    });
+
+    // Download README (generate from content)
+    function downloadReadme(){
+      const readme = `# Advanced HTML Blog\n\nThis repo contains a single-file advanced HTML blog template and a comprehensive Git & GitHub guide.\n\n## Usage\n1. Save index.html to a project folder.\n2. Initialize Git: git init\n3. Add & commit: git add . && git commit -m "chore: initial"\n4. Create GitHub repo and push.\n\n## Features\n- Responsive layout\n- Accessibility-minded structure\n- Copyable Git commands\n`;
+      const blob = new Blob([readme],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'README.md'; a.click(); URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
